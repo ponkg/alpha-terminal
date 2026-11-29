@@ -2545,10 +2545,210 @@ html.terminal-route .taskbar-apps button.focused{
 @media(prefers-reduced-motion:reduce){
  .desktop-empty{transition:none}
 }
+
+/* Onboarding auth dialog — reference-inspired, using Alpha's existing auth methods. */
+#auth.win{
+ position:fixed!important;
+ left:50%!important;
+ top:50%!important;
+ transform:translate(-50%,-50%)!important;
+ z-index:100000!important;
+ display:flex;
+ flex-direction:column;
+ width:min(420px,calc(100vw - 32px));
+ max-height:calc(100svh - 28px);
+ overflow:visible!important;
+ isolation:isolate;
+ border:1px solid #252832!important;
+ border-radius:21px!important;
+ background:#0c0e13!important;
+ color:#f6f7fb!important;
+ box-shadow:0 28px 90px rgba(0,0,0,.58)!important;
+}
+#auth.win::before{
+ content:"";
+ position:fixed;
+ inset:-100vh -100vw;
+ z-index:-1;
+ pointer-events:none;
+ background-color:rgba(4,5,9,.965);
+ background-image:
+  radial-gradient(ellipse 31% 34% at 10% 6%,rgba(91,103,126,.10) 0 48%,transparent 49%),
+  radial-gradient(ellipse 28% 34% at 76% 4%,rgba(91,103,126,.08) 0 48%,transparent 49%),
+  radial-gradient(ellipse 32% 42% at 94% 50%,rgba(91,103,126,.075) 0 48%,transparent 49%),
+  radial-gradient(ellipse 30% 36% at 52% 94%,rgba(91,103,126,.07) 0 48%,transparent 49%);
+}
+#auth .tbar{
+ position:absolute;
+ z-index:3;
+ top:10px;
+ right:10px;
+ width:34px;
+ min-height:34px;
+ height:34px;
+ padding:0;
+ border:0;
+ background:transparent;
+ color:#a5aab6;
+}
+#auth .tbar>span{display:none!important}
+#auth .tbar .x{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ width:34px;
+ min-width:34px;
+ min-height:34px;
+ height:34px;
+ padding:0;
+ border:1px solid transparent;
+ border-radius:9px!important;
+ background:transparent;
+ color:#a5aab6;
+ font:22px/1 Inter,system-ui,sans-serif;
+}
+#auth .tbar .x:hover{border-color:#303541;background:#171a22;color:#fff}
+#auth .auth-body{
+ display:flex;
+ flex:1 1 auto;
+ flex-direction:column;
+ align-items:stretch;
+ width:100%;
+ max-height:calc(100svh - 30px);
+ min-height:0;
+ overflow-y:auto;
+ padding:42px 31px 28px!important;
+ background:transparent;
+ color:#f6f7fb;
+}
+#auth .auth-mark{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ margin:0 auto 21px;
+ color:#fff;
+ font:700 43px/1 Inter,system-ui,sans-serif!important;
+ letter-spacing:-.13em;
+ text-shadow:0 2px 18px rgba(140,199,244,.12);
+}
+#auth .auth-mark b{font:800 43px/1 Inter,system-ui,sans-serif!important;color:#fff}
+#auth .auth-title{
+ margin:0 0 7px!important;
+ color:#f6f7fb!important;
+ text-align:center;
+ font:650 25px/1.2 Inter,system-ui,sans-serif!important;
+ letter-spacing:-.04em!important;
+}
+#auth .auth-subtitle{
+ max-width:none!important;
+ margin:0 0 23px!important;
+ color:#aeb4c1!important;
+ text-align:center;
+ font:14px/1.5 Inter,system-ui,sans-serif!important;
+}
+#auth .auth-form{display:flex;flex-direction:column;gap:12px;width:100%;margin:0}
+#auth .auth-field{display:flex;flex-direction:column;gap:6px;width:100%;color:#aeb4c1}
+#auth .auth-field>span{
+ color:#9ba4b3;
+ font:600 10px/1.3 Inter,system-ui,sans-serif!important;
+ letter-spacing:.12em;
+}
+#auth .auth-field .in{
+ width:100%;
+ height:47px;
+ min-height:47px;
+ margin:0;
+ border:1px solid #303440!important;
+ border-radius:8px!important;
+ background:#151820!important;
+ box-shadow:none!important;
+}
+#auth .auth-field .in:focus-within{border-color:#4566ff!important;outline:1px solid #4566ff}
+#auth .auth-field input{
+ width:100%;
+ min-width:0;
+ height:100%;
+ padding:0 13px;
+ border:0;
+ outline:0;
+ background:transparent;
+ color:#f6f7fb;
+ font:14px/1.4 Inter,system-ui,sans-serif!important;
+}
+#auth .auth-field input::placeholder{color:#747d8d;opacity:1}
+#auth .auth-primary,
+#auth .auth-secondary{
+ width:100%;
+ min-height:49px;
+ height:49px;
+ margin:1px 0 0;
+ padding:0 14px;
+ border-radius:8px!important;
+ font:600 14px/1.2 Inter,system-ui,sans-serif!important;
+ letter-spacing:0!important;
+ text-transform:none!important;
+}
+#auth .auth-primary{
+ border:1px solid #304fff!important;
+ background:#294cff!important;
+ color:#fff!important;
+ box-shadow:none!important;
+}
+#auth .auth-primary:hover{background:#3a5aff!important;transform:none}
+#auth .auth-secondary{
+ border:1px solid #242832!important;
+ background:#191c24!important;
+ color:#f2f4f8!important;
+}
+#auth .auth-secondary:hover{border-color:#3b4352!important;background:#202530!important}
+#auth .auth-divider{
+ display:flex;
+ align-items:center;
+ gap:13px;
+ margin:3px 0;
+ color:#747d8d;
+ font:12px/1.3 Inter,system-ui,sans-serif!important;
+ white-space:nowrap;
+}
+#auth .auth-divider::before,
+#auth .auth-divider::after{content:"";height:1px;flex:1;background:#252a34}
+#auth .auth-error{
+ min-height:0;
+ margin:10px 0 0;
+ color:#ff8e88;
+ font:12px/1.45 Inter,system-ui,sans-serif!important;
+ overflow-wrap:anywhere;
+}
+#auth .auth-error:empty{display:none}
+#auth .auth-footnote{
+ max-width:none!important;
+ margin:17px 0 0!important;
+ color:#858d9c!important;
+ text-align:center;
+ font:12px/1.45 Inter,system-ui,sans-serif!important;
+}
+#auth .auth-waitlist{
+ max-width:none!important;
+ margin:9px 0 0!important;
+ color:#858d9c!important;
+ text-align:center;
+ font:12px/1.45 Inter,system-ui,sans-serif!important;
+}
+#auth .auth-waitlist a{color:#b8d8f3;text-decoration:underline;text-underline-offset:3px}
+#auth .auth-waitlist a:hover{color:#fff}
+@media(max-width:480px){
+ #auth.win{width:calc(100vw - 28px);max-height:calc(100svh - 24px)}
+ #auth .auth-body{padding:40px 22px 24px!important}
+ #auth .auth-mark{margin-bottom:18px}
+ #auth .auth-title{font-size:23px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #auth.win{transition:none!important}
+}
 </style>
 </head><body>
 <svg width="0" height="0" style="position:absolute"><symbol id="lg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5.5"/></g><circle cx="12" cy="12" r="1.8" fill="#3f8fd0"/></symbol></svg>
-<nav id="nv"><div class="nbar"><a href="#" class="blk logo" data-open="reg" aria-label="alpha">[<span class="la">a</span>]</a><div class="blk ws"><a href="#" data-open="w-ov"><b>1</b>Overview</a><a href="#" data-open="w-how"><b>2</b>How it works</a><a href="#" data-open="w-faq"><b>3</b>FAQ</a><a href="/docs/"><b>4</b>Field Manual</a></div><div class="rt"><a href="#" class="blk cta" data-open="auth">Member login</a><button id="mb" class="blk" aria-label="Menu">☰</button></div></div><div id="mm"><a class="blk" href="#" data-open="w-ov">1 Overview</a><a class="blk" href="#" data-open="w-how">2 How it works</a><a class="blk" href="#" data-open="w-faq">3 FAQ</a><a class="blk" href="/docs/">4 Field Manual ↗</a></div></nav>
+<nav id="nv"><div class="nbar"><a href="#" class="blk logo" data-open="reg" aria-label="alpha">[<span class="la">a</span>]</a><div class="blk ws"><a href="#" data-open="w-ov"><b>1</b>Overview</a><a href="#" data-open="w-how"><b>2</b>How it works</a><a href="#" data-open="w-faq"><b>3</b>FAQ</a><a href="/docs/"><b>4</b>Field Manual</a></div><div class="rt"><a href="#" class="blk cta" data-open="auth">Onboarding</a><button id="mb" class="blk" aria-label="Menu">☰</button></div></div><div id="mm"><a class="blk" href="#" data-open="w-ov">1 Overview</a><a class="blk" href="#" data-open="w-how">2 How it works</a><a class="blk" href="#" data-open="w-faq">3 FAQ</a><a class="blk" href="/docs/">4 Field Manual ↗</a></div></nav>
 
 <header class="hero" id="top">
 <div class="hero-stage" aria-label="Alpha video hero">
@@ -2577,7 +2777,24 @@ html.terminal-route .taskbar-apps button.focused{
 <div class="xh" aria-hidden="true"><i class="xa"></i><i class="xb"></i><span class="xr"></span></div>
 
 
- <div class="win card" id="auth" hidden><div class="tbar" data-drag><span>ALPHA &lt;GO&gt;</span><span>MEMBER LOGIN</span><button class="x" aria-label="Close">×</button></div><div class="wb"><h2>Alpha access</h2><p>Sign in with your invited beta account. New accounts are created by the Alpha team.</p><form id="af" novalidate><div class="in"><input id="au" type="email" placeholder="email address" autocomplete="username" autocapitalize="none" spellcheck="false" aria-label="Email address" required></div><div class="in"><input id="ap" type="password" placeholder="password" autocomplete="current-password" aria-label="Password" minlength="6" required></div><button class="btn" style="width:100%" type="submit">Log in with password</button><button class="btn o" id="magic" style="width:100%;margin-top:8px" type="button">Email me a sign-in link</button></form><div id="ae" role="alert" aria-live="polite" style="min-height:20px;font-size:12px;color:#cc4b44;margin-top:10px"></div><p class="sm">Closed beta — <a href="#" data-open="reg" style="color:var(--ac);text-decoration:underline">Join the waitlist</a>. Invitations are sent by the Alpha team.</p></div></div>
+ <div class="win card" id="auth" hidden aria-labelledby="auth-title">
+ <div class="tbar" data-drag><span>ALPHA / ONBOARDING</span><span>SIGN IN</span><button class="x" type="button" aria-label="Close onboarding">×</button></div>
+ <div class="wb auth-body">
+  <div class="auth-mark" aria-label="Alpha logo">[<b>a</b>]</div>
+  <h2 id="auth-title" class="auth-title">Sign in to Alpha</h2>
+  <p class="auth-subtitle">Access your workspace with your invited beta account.</p>
+  <form id="af" class="auth-form" novalidate>
+   <label class="auth-field"><span>EMAIL ADDRESS</span><div class="in"><input id="au" type="email" placeholder="you@example.com" autocomplete="username" autocapitalize="none" spellcheck="false" aria-label="Email address" required></div></label>
+   <label class="auth-field"><span>PASSWORD</span><div class="in"><input id="ap" type="password" placeholder="Enter your password" autocomplete="current-password" aria-label="Password" minlength="6" required></div></label>
+   <button class="btn auth-primary" type="submit">Continue with password</button>
+   <div class="auth-divider"><span>OR SIGN IN WITH</span></div>
+   <button class="btn auth-secondary" id="magic" type="button">Email me a sign-in link</button>
+  </form>
+  <div id="ae" class="auth-error" role="alert" aria-live="polite"></div>
+  <p class="auth-footnote">Closed beta · Access is granted by invitation.</p>
+  <p class="auth-waitlist">Need an invitation? <a href="#" data-open="reg">Join the waitlist</a>.</p>
+ </div>
+</div>
 <div class="win card" id="wm" hidden><div class="tbar" data-drag><span>ALPHA / ACCESS CONTROL</span><span>WAITLIST MANAGER</span><button class="x" aria-label="Close">×</button></div><div class="wb wm-body"><div class="wm-head"><div><h2>Waitlist</h2><p>Approve a person by entering their email and sending a one-time invitation.</p></div><button class="btn o" id="wm-refresh" type="button">Refresh</button></div><div class="wm-meta" id="wm-meta">LOADING WAITLIST…</div><div class="wm-list" id="wm-list"><div class="mut">Loading entries…</div></div><div class="wm-foot">INVITES REQUIRE SUPABASE AUTH EMAIL DELIVERY / SMTP CONFIGURATION.</div></div></div><div class="win card tool wide" id="t1" hidden><div class="tbar" data-drag><span>Trending Coin Tracker</span><button class="x" aria-label="Close">×</button></div><div class="wb dm col"><div id="t1v1" class="tracker-terminal">
  <aside class="tracker-rail">
   <div class="tracker-panel-title"><span>01 / MARKET INDEX</span><b>ALPHA</b><a id="t1j7" class="tracker-utility" href="https://j7tracker.gg/" target="_blank" rel="noopener noreferrer">J7 ↗</a></div>
@@ -4089,7 +4306,7 @@ $('#af').onsubmit=async e=>{e.preventDefault();$('#ae').textContent='';if(!authC
  const button=$('#af').querySelector('button[type=submit]');button.disabled=true;button.textContent='Signing in…';
  try{const {data,error}=await authClient.auth.signInWithPassword({email:$('#au').value.trim(),password:$('#ap').value});if(error)throw error;await completeAuthSession(data.session,true);$('#ap').value=''}
  catch(err){if(authClient)await authClient.auth.signOut({scope:'local'}).catch(()=>{});$('#ae').textContent=err.message||'Could not sign in. Please try again.'}
- finally{button.disabled=false;button.textContent='Log in with password'}};
+ finally{button.disabled=false;button.textContent='Continue with password'}};
 $('#magic').onclick=async()=>{const email=$('#au').value.trim();$('#ae').textContent='';if(!authClient){$('#ae').textContent='Authentication is not configured.';return}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ $('#ae').textContent='Enter your invited email address first.';return}
  const button=$('#magic');button.disabled=true;button.textContent='Sending…';
  try{const {error}=await authClient.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:location.origin+'/'}});if(error)throw error;$('#ae').style.color='var(--ac)';$('#ae').textContent='Sign-in link sent. Check your inbox.'}
