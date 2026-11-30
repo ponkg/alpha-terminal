@@ -4,7 +4,7 @@
 <script>document.documentElement.classList.toggle('terminal-route',location.hash==='#terminal');addEventListener('hashchange',()=>document.documentElement.classList.toggle('terminal-route',location.hash==='#terminal'));</script>
 <title>alpha — See the meta before it moves</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F7F7F5;--fg:#141414;--mut:#777;--card:#fff;--bd:#e6e6e2;--ac:#3f8fd0;--gr:#4fae4e;--dk:#111214;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e0e10;--fg:#f1f1ee;--mut:#9a9a9a;--card:#17171a;--bd:#2a2a2e;--gr:#9be36a;color-scheme:dark}}
@@ -2550,7 +2550,7 @@ html.terminal-route .taskbar-apps button.focused{
 /* Overview content polish — use the same window chrome and theme tokens as the other Alpha panels. */
 #w-ov .tbar>span:first-child{
  color:inherit;
- font:600 11px/1.2 "IBM Plex Mono",monospace!important;
+ font:600 11px/1.2 Inter,system-ui,sans-serif!important;
  letter-spacing:.12em!important;
  text-transform:uppercase;
 }
@@ -2564,7 +2564,7 @@ html.terminal-route .taskbar-apps button.focused{
  max-width:24ch;
  margin:0 0 14px!important;
  color:var(--text-primary)!important;
- font:700 clamp(25px,3.2vw,30px)/1.18 "Plus Jakarta Sans",Inter,system-ui,sans-serif!important;
+ font:700 clamp(25px,3.2vw,30px)/1.18 Inter,system-ui,sans-serif!important;
  letter-spacing:-.04em!important;
 }
 #w-ov .wb p:not(.k){
@@ -2580,7 +2580,7 @@ html.terminal-route .taskbar-apps button.focused{
  gap:10px;
  margin:22px 0 10px!important;
  color:var(--text-secondary)!important;
- font:600 11px/1.4 "IBM Plex Mono",monospace!important;
+ font:600 11px/1.4 Inter,system-ui,sans-serif!important;
  letter-spacing:.08em!important;
  text-transform:uppercase;
 }
@@ -2608,7 +2608,7 @@ html.terminal-route .taskbar-apps button.focused{
 }
 #w-ov .overview-brand{
  color:var(--text-primary)!important;
- font:700 1em/1 "Plus Jakarta Sans",Inter,system-ui,sans-serif!important;
+ font:700 1em/1 Inter,system-ui,sans-serif!important;
  letter-spacing:-.035em;
  white-space:nowrap;
 }
